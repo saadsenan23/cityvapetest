@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City-Vape</title>
+<header>
+<img src="logg.png" alt="website Logo" id="logo">
+</header>
+<div id="top-bar">
+  <a href="https://wa.me/message/IXYMUJRDLYOXA1" target="_blank">
+    <img src="wa.png" alt="WhatsApp" class="icon"> Whatsapp
+  </a>
+  <a href="https://www.instagram.com/cityvpsy?igsh=MXVuejZkYnE4cXNrOQ==" target="_blank">
+    <img src="insta.png" alt="Instagram" class="icon"> Instagram
+  </a>
+</div>
+<style>
+#top-bar {
+  position: fixed;        
+  top: 0;                 
+  left: 0;              
+  width: 100%;            
+  background-color: #dcdcdc;
+  padding: 15px 0;        
+  display: flex;
+  justify-content: center; 
+  gap: 30px;               
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  z-index: 1000;         
+}
+
+#top-bar a {
+  color: black;
+  text-decoration: none;
+font-weight: bold;
+display: flex;
+align-items: center;
+gap: 2px;
+}
+
+#top-bar a:hover {
+  color: #ff9d00;
+
+}
+.icon {
+
+    width: 15px;
+    height: 15px;
+}
+#image-slider {
+  position: relative;
+  max-width: 230px;      /* تصغير عرض الـ slider */
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  font-size: 12px;       /* تصغير حجم النصوص داخل الزر */
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  display: none;
+  height: auto;           /* يحافظ على نسبة الصورة */
+}
+
+.slide.active {
+  display: block;
+}
+
+#image-slider button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 2px 8px;           /* تصغير حجم الزر */
+  cursor: pointer;
+  font-size: 14px;        /* تصغير السهم */
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#image-slider:hover button {
+    opacity: 1;
+}
+#prev { left: 5px; }
+#next { right: 5px; }
+</style>
+</head>
+
+
+
+
+
+<body>
+
+<div class="search-container">
+  <input 
+    type="text" 
+    id="searchInput" 
+    placeholder="Search now..."
+  >
+  <button id="searchBtn">🔍︎</button>
+</div>
+<div id="noResults">لم يتم الحصول على نتائج</div>
+
+
+<!-- زر التلت شخطات -->
+<div id="menu-btn">☰</div>
+
+<!-- القائمة الجانبية -->
+<div id="side-menu" class="side-menu">
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li class="has-submenu">
+      <span class="submenu-toggle">Liquids</span>
+      <ul class="submenu">
+        <li><a href="freebase.html">Free Base</a></li>
+        <li><a href="salt.html">Salt Nicotine</a></li>
+      </ul>
+    </li>
+    <li>
+  <button class="menu-item" id="contact-btn">Contact</button>
+  <div id="contact-box" class="hidden">
+    <a href="https://wa.me/message/IXYMUJRDLYOXA1" target="_blank">
+      <img src="wa.png" alt="WhatsApp" class="contact-icon">
+      WhatsApp
+    </a>
+    <a href="https://www.instagram.com/cityvpsy?igsh=MXVuejZkYnE4cXNrOQ==" target="_blank">
+      <img src="insta.png" alt="Instagram" class="contact-icon">
+      Instagram
+    </a>
+  </div>
+</li>
+    <li><a href="disposables.html">Disposables</a></li>
+   <li>
+  <button class="menu-item" id="direction-btn">
+    ⚲ Directions
+  </button>
+  <div id="direction-box" class="hidden">
+    <p><a href="https://maps.google.com/?q=33.518898,36.280708"target="_blank">فرع الجاحظ</a></p>
+
+    <p><a href="https://maps.app.goo.gl/7Pwk6Y3beyesFKCF7?g_st=awb"target="_blank">فرع مساكن برزة</a></p>
+  </div>
+</li>
+</div>
+<!-- أزرار الفلترة -->
+<div id="filter-buttons" style="margin-top: 10px; text-align: center;">
+  <button onclick="location.href='freebase.html'"style="padding: 8px 15px; margin-right: 10px; background-color: #FFA500; border: none; border-radius: 5px; cursor: pointer;">
+    Freebase
+  </button>
+  <button onclick="location.href='salt.html'" style="padding: 8px 15px; background-color: #FFA500; border: none; border-radius: 5px; cursor: pointer;">
+    SaltNic
+  </button>
+<button onclick="location.href='accessories.html'" style="padding: 8px 15px; background-color: #FFA500; border: none; border-radius: 5px; cursor: pointer;">
+    Accessories
+  </button>
+<button onclick="location.href='disposables.html'" style="padding: 8px 15px; background-color: #FFA500; border: none; border-radius: 5px; cursor: pointer;">
+    Disposables
+  </button>
+
+</div>
+<div class="product" data-name="dr vape blue ice">
+  <div class="product-image-wrapper">
+    <img src="blue ice.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Blue ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+ <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-blue-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<!-----------------------product html--------------------->
+
+<div class="product" data-name="dr vape gold Fruits">
+  <div class="product-image-wrapper">
+    <img src="AMAZONGOLD50ML_af5267f7-9995-457d-908e-3495737ad6f8_1200x1200.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-lychee Fruits</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=%28dr%20vape%20gold%20lychee%20Fruits%2060ml%2Fnicotine%3A..%3Fmg%29%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%86%D8%B4%D8%A7%D8%A1%20%D8%B7%D9%84%D8%A8" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+<!---------------------------end html---------------------------->
+
+
+
+
+<div class="product" data-name="dr vape blue">
+  <div class="product-image-wrapper">
+    <img src="blue.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Blue</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=%28dr%20vape%20blue%20berry%2060ml%20nicotine%3A..%3Fmg%29%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%86%D8%B4%D8%A7%D8%A1%20%D8%B7%D9%84%D8%A8" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+<div class="product" data-name="dr vape black tobacco">
+  <div class="product-image-wrapper">
+    <img src="bold tobbaco.png" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Black 2.0</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=%28dr%20vape%20black2.0%20tobacco%2060ml%2Fnicotine%3A..%3Fmg%29%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%86%D8%B4%D8%A7%D8%A1%20%D8%B7%D9%84%D8%A8" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape roasted">
+  <div class="product-image-wrapper">
+    <img src="Roasted.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-roasted</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=%28DrVapeRoasted%2060ml%2Fnicotine%3A..%3Fmg%29%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%86%D8%B4%D8%A7%D8%A1%20%D8%B7%D9%84%D8%A8" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape pure tobacco">
+  <div class="product-image-wrapper">
+    <img src="pure tobacco.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pure tobbaco</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=DrVape-pureTobacco-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape black creamy tobacco">
+  <div class="product-image-wrapper">
+    <img src="creamt tobacco.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">DrVape-CreamyTobacco</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=DrVape-CreamyTobacco-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape  vanilla custard">
+  <div class="product-image-wrapper">
+    <img src="black-custard-shortfill-e-liquid-dr-vapes-831770.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Creamy Vanilla</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=Dr-Vape-Creamy-vanilla-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape  pink crazy">
+  <div class="product-image-wrapper">
+    <img src="Pink-Crazy-60ml-182577_1200x1200.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Crazy</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Pink-Crazy-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape  limy lemon ice">
+  <div class="product-image-wrapper">
+    <img src="limy lemon.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Limy lemon ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text= dr-vape-Limy-Lemon-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape  pink smoothie">
+  <div class="product-image-wrapper">
+    <img src="Pink_Smoothie_Panther_Series_E_Liquid_by_Dr_Vapes__97629.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Smoothie</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Pink-Smoothie-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape  purple ice">
+  <div class="product-image-wrapper">
+    <img src="purble ice.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Purple ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Purple-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape  pink royal">
+  <div class="product-image-wrapper">
+    <img src="Pink-Royale-60ml_e85c8ff1-059f-4a54-b158-0a0da4bf2995-214041_700x700.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink royal</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Pink-Royal-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape  pink smoothie Frozen">
+  <div class="product-image-wrapper">
+    <img src="Pink-Smoothie-60ml-622300_1200x1200.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Smoothie Frozen</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Pink-Smoothie-Frozen-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape  pink coconut">
+  <div class="product-image-wrapper">
+    <img src="AMAZONPINKCOLADA50ML_1200x1200.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Coconut</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Pink-Coconut-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape  berries super ice">
+  <div class="product-image-wrapper">
+    <img src="berries super.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Berries Super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-berries-super-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape pink sour">
+  <div class="product-image-wrapper">
+    <img src="pink green.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink soar</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-sour-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape berries ice">
+  <div class="product-image-wrapper">
+    <img src="berris ice.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Berries Ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Berries-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape berries">
+  <div class="product-image-wrapper">
+    <img src="Berries-60ml_700x700.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Berries</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-berries-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="product" data-name="dr vape apple super ice">
+  <div class="product-image-wrapper">
+    <img src="apple super.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Apple Super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-apple-super-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape apple ice">
+  <div class="product-image-wrapper">
+    <img src="Red-Apple-Ice-60ml_700x700.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Apple ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-apple-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape red apple">
+  <div class="product-image-wrapper">
+    <img src="Red-Apple-60ml_1024x1024.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Red apple</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Red-apple-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape watermelon  ice">
+  <div class="product-image-wrapper">
+    <img src="Wateremlon-Ice-60ml_1024x1024.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Watermelon ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-watermelon-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape watermelon">
+  <div class="product-image-wrapper">
+    <img src="wate melon dr vape.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Watermelon</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Watermelon-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape mango super ice">
+  <div class="product-image-wrapper">
+    <img src="mango super ice.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Mango-super-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape mango ice">
+  <div class="product-image-wrapper">
+    <img src="Mango-Ice-60ml_700x700.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango Ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Mango-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape mango">
+  <div class="product-image-wrapper">
+    <img src="mango 1.jpg" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango </h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-Mango-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape peach ice ">
+  <div class="product-image-wrapper">
+    <img src="Peach-Ice-60ml_1024x1024.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Peach ice </h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-peach-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape peach ">
+  <div class="product-image-wrapper">
+    <img src="Peach-60ml_512x512.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Peach  </h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-peach-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape pink panther ice  ">
+  <div class="product-image-wrapper">
+    <img src="Dr-Vapes-Pink-Panther-Ice-E-liquid-60mL.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink panther ice </h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-panther-ice-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape pink soft drink ">
+  <div class="product-image-wrapper">
+    <img src="AMAZONPINK50ML_grande.webp" alt="Product 1" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Black Currency Soft Drink </h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    12/18 mg
+    <input type="text" name="nicotine" value="60">
+    60 ml
+  </label>
+</div>
+
+  <!-- السعر -->
+  <div class="product-price">
+    Price: <span class="price-value">11.5$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-black-Currency-soft-drink-60ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<!---------------------------SSSSSSSSSSSSSSSSSSS 120ML------------>
+
+
+<div class="product" data-name="dr vape frozen pink crazy">
+  <div class="product-image-wrapper">
+    <img src="pink crazy 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Crazy frozen</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-crazy-frozen-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape frozen pink royal">
+  <div class="product-image-wrapper">
+    <img src="pink royal 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Royal frozen</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-royal-frozen-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape blue ice">
+  <div class="product-image-wrapper">
+    <img src="blue ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Blue ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-blue-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape  pink ice">
+  <div class="product-image-wrapper">
+    <img src="pink ice.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+    
+<div class="product" data-name="dr vape frozen pink sour remix">
+  <div class="product-image-wrapper">
+    <img src="frozen sour remix 120 ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink frozen remix</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-frozen-remix-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape frozen pink smoothie">
+  <div class="product-image-wrapper">
+    <img src="frozen smoothie 1210ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink frozen Smooyhie</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-frozen-smoothie-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape mango ice">
+  <div class="product-image-wrapper">
+    <img src="mango ice 120.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-mango-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape red apple ice">
+  <div class="product-image-wrapper">
+    <img src="red apple ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Red apple ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-red-apple-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape berries ice">
+  <div class="product-image-wrapper">
+    <img src="berries ice 120.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Berries ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-berries-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape watermelon ice">
+  <div class="product-image-wrapper">
+    <img src="Wateremlon-Ice-12oml_1024x1024.webp" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Watermelon ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-crazy-frozen-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="product" data-name="dr vape peach ice">
+  <div class="product-image-wrapper">
+    <img src="Peach-Ice-120ml_1024x1024.webp" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Peach ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-peach-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="product" data-name="dr vape creamy tobacco">
+  <div class="product-image-wrapper">
+    <img src="black creamy tobacco 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Black creamy tobacco</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-black-creamy-tobacco-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape gold lychee fruits">
+  <div class="product-image-wrapper">
+    <img src="gold 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Gold lychee fruits</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-gold-lychee-fruits-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="product" data-name="dr vape purple ">
+  <div class="product-image-wrapper">
+    <img src="purple 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Purple</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-purple-red-dark-grape-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape pink coconut">
+  <div class="product-image-wrapper">
+    <img src="pink cocount 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Coconut</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-coconut-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape berries super ice">
+  <div class="product-image-wrapper">
+    <img src="berries super ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Berries Super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-berries-super-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape berries">
+  <div class="product-image-wrapper">
+    <img src="berries 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-berries</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-berries-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape mango super ice">
+  <div class="product-image-wrapper">
+    <img src="BER (5).jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-mango-super-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape mango">
+  <div class="product-image-wrapper">
+    <img src="mango 120ml111111111.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Mango</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-mango-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape red apple  ice">
+  <div class="product-image-wrapper">
+    <img src="red apple ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Red apple ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-red-apple-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape red apple">
+  <div class="product-image-wrapper">
+    <img src="Red-Apple-120ml_1024x1024 (1).webp" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Red apple</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-red-apple-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+<div class="product" data-name="dr vape red apple super ice">
+  <div class="product-image-wrapper">
+    <img src="BER (4).jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Red apple Super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-red-apple-super-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape pink">
+  <div class="product-image-wrapper">
+    <img src="pink black 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape watermelone">
+  <div class="product-image-wrapper">
+    <img src="watermelone 120ml.jpg" alt="product" class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Watermelon</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-watermelon-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape watermelon super ice">
+  <div class="product-image-wrapper">
+    <img src="BER (3).jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Watermelone super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-watermelon-super-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape peach">
+  <div class="product-image-wrapper">
+    <img src="peach 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Peach</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-peach-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="product" data-name="dr vape peach super ice">
+  <div class="product-image-wrapper">
+    <img src="peach super ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Peach super ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-peach-super-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape green spearmint">
+  <div class="product-image-wrapper">
+    <img src="spearmint 120ml11.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Spearmint</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-spearmint-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape green limy lemon ice">
+  <div class="product-image-wrapper">
+    <img src="lemon ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Limy lemon</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-limy-lemon-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape pink candy ">
+  <div class="product-image-wrapper">
+    <img src="candy 120ml.webp" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink Candy currant</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-candy-currant-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape gold ice  ">
+  <div class="product-image-wrapper">
+    <img src="gold ice 120ml``.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Gold ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-gold-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape roasted ">
+  <div class="product-image-wrapper">
+    <img src="Roasted-120ml-510x408214.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Roasted tobacco</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-roasted-tobacco-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape pure ">
+  <div class="product-image-wrapper">
+    <img src="pure 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pure</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pure-tobacco-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape black 2.0 ">
+  <div class="product-image-wrapper">
+    <img src="black 2.0 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Black 2.0</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-black-2.0-tobacco-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<div class="product" data-name="dr vape purple ice ">
+  <div class="product-image-wrapper">
+    <img src="purble ice.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-purple ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Dr%20Vape%20Purple%20Ice%20120ml%20-%20Nicotine%2030mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+<div class="product" data-name="dr vape blue ">
+  <div class="product-image-wrapper">
+    <img src="blue 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Blue</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-blue-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape black custard ">
+  <div class="product-image-wrapper">
+    <img src="black custerd 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Black custard</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-black-custard-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape lotus ">
+  <div class="product-image-wrapper">
+    <img src="lotus 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Lotus</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-lotus-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape unicorn ">
+  <div class="product-image-wrapper">
+    <img src="unicorn 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Unicorn</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-unicorn-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape soar ">
+  <div class="product-image-wrapper">
+    <img src="pink sour 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-Pink sour</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-pink-soar-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+<div class="product" data-name="dr vape the bubblgum king original ">
+  <div class="product-image-wrapper">
+    <img src="bibble gum king.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape- The bubblegum King original</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-the-bubblegum-king-original-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+<div class="product" data-name="dr vape the bubblegum king original ice ">
+  <div class="product-image-wrapper">
+    <img src="king ice.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-The bubblegum king original ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-the-bubblegum-king-original-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="product" data-name="dr vape the bubblegum king watermelon ice">
+  <div class="product-image-wrapper">
+    <img src="king watermelone ice 120ml.jpg" alt="Product " class="product-image">
+    <!-- الشعار يغطي الصورة بالكامل -->
+    <img src="logg.png" alt="Logo" class="product-logo">
+  </div>
+<h3 class="product-name">Dr Vape-The Bubblegum king watermelon ice</h3>
+  <!-- خيارات النيكوتين -->
+  <div class="nicotine-options">
+  <label class="nicotine-btn">
+    <input type="radio" name="nicotine" value="18">
+    3/12/18 mg
+    <input type="text" name="nicotine" value="60">
+    120 ml
+  </label>  
+</div>
+
+  <!-- السعر -->
+  <div class="product-price2">
+    Price: <span class="price-value">15$</span>
+  </div>
+<!----------------------------product buy--------------------------------->
+  <div class="buy-now">
+    <a href="https://wa.me/963998067029?text=dr-vape-the-bubblegum-king-watermelon-ice-120ml-nicotine-mg" class="buy-btn">Buy</a>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<style>
+
+
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 30px auto;
+}
+
+#searchInput {
+  width: 220px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#searchBtn {
+  padding: 8px 14px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #ccc;
+}
+
+#noResults {
+  display: none;             /* مخفي افتراضياً */
+  position: fixed;           /* مثبت بالنسبة للنافذة */
+  bottom: 20px;              /* المسافة من أسفل الصفحة */
+  left: 50%;                 /* تمركز أفقي */
+  transform: translateX(-50%); /* تمركز تمام */
+  width: 250px;              /* عرض البوكس */
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f5f5f5;
+  font-size: 13px;
+  color: #555;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* لمسة احترافية */
+  z-index: 1000;             /* فوق كل العناصر */
+}
+
+#menu-btn {
+  font-size: 28px;
+  cursor: pointer;
+  color: gray;
+  position: fixed;
+  top: 50px;
+  left: 10px;
+  z-index: 10000;
+  font-size: 24px;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c1c1c1;
+  padding: 5px 5px;
+  border-radius: 2px;
+
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100%;
+  background-color: rgba(199, 199, 199, 0.7);
+  transform: translateX(-100%);
+  transition: 0.3s ease;
+  padding: 20px;
+  z-index: 9999;
+
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 60px 0 0 0 ;
+}
+
+.side-menu li {
+  margin-bottom: 15px;
+}
+
+.side-menu a,
+.submenu-toggle {
+  text-decoration: none;
+  color: #000000;
+  font-size: 16px;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 2px;
+  margin-top: 0;
+  padding: 2px 0;
+}
+
+.submenu {
+  display: none;
+  margin: 0;
+  padding-left: 15px;
+}
+
+.submenu li {
+  margin: 0;
+  padding: 2px 0;
+}
+body {
+
+  overflow-x: hidden;
+}
+/* كل أسماء القائمة الجانبية */
+.side-menu span,
+.side-menu a {
+  font-size: 30px;       /* حجم الخط */
+  font-weight: bold;      /* الخط عريض */
+  color: rgb(103, 103, 103);           /* اللون الأساسي */
+  text-decoration: none;  /* إزالة الخط تحت النص */
+  transition: color 0.3s; /* حركة سلسة عند تغيير اللون */
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* تأثير hover */
+.side-menu span:hover,
+.side-menu a:hover {
+  color: rgb(255, 170, 0);          /* يتحول أصفر عند المرور بالماوس */
+}
+
+.side-menu .menu-item {
+width: 100%;
+background: none;
+border: none;
+color: #7a7a7a;
+font-size: 30px;
+text-align: left;
+padding: 10px 15px;
+display: flex;
+align-items: center;
+cursor: pointer;
+transition: color 0.3s background 0.3;
+font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.side-menu .menu-item .icon {
+margin-right: 10px;
+font-size: 30px;
+position: relative;
+top: -2px;
+
+
+}
+.side-menu .menu-item:hover {
+
+color: rgb(255, 170, 0);
+
+}
+#direction-box {
+  background-color: #c1c1c1;  /* لون الخلفية للصندوق */
+  padding: 10px;
+  margin-top: 5px;            /* مسافة بين الزر والصندوق */
+  border-radius: 8px;          /* حواف ناعمة */
+  display: none;               /* مخفي بالافتراض */
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  align-items: center;
+}
+
+#direction-box p {
+  margin: 5px 0;     /* مسافة صغيرة بين العناوين */
+  text-decoration: none;
+
+}
+#direction-btn {
+border: 2px solid gray;
+border-radius: 5px;
+padding: 8px 12px;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s;
+}
+#contact-box {
+  background-color: transparent;
+  padding: 5px;
+  margin-top: 5px;
+  display: none;
+  text-align: center;
+}
+
+#contact-box a {
+  display: flex;
+  align-items: center;
+  gap: 8px;          /* المسافة بين الصورة والكلمة */
+  text-decoration: none;
+  color: rgb(122, 122, 122);
+  font-weight: normal;
+  margin: 3px 0;
+  transition: color 0.3s;
+  font-size: 20px;
+
+}
+
+#contact-box a:hover {
+  color: rgb(255, 196, 0);      /* تأثير عند المرور */
+}
+
+.contact-icon {
+  width: 24px;        /* عرض الصورة */
+  height: 24px;       /* ارتفاع الصورة */
+  object-fit: contain;
+
+}
+#contact-btn {
+font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+font-weight: bold;
+margin-left: -16px;
+color: (122,122,122);
+}
+/* ستايل الزر container */
+#filter-buttons {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ستايل الأزرار */
+#filter-buttons button {
+  background-color: #ff7a00  !important; /* لون الزر */
+  color: white; /* لون النص */
+  padding: 5px 10px; /* تصغير مساحة الزر داخلياً */
+  width: 100px; /* عرض الزر */
+  height: 30px; /* ارتفاع الزر */
+  font-size: 14px; /* حجم الخط */
+  border: none; 
+  border-radius: 5px; /* حواف مستديرة */
+  cursor: pointer;
+}
+
+#filter-buttons button:hover {
+ transform: scale(1.03);
+  background-color: #e69500; /* تأثير عند المرور بالماوس */
+}
+  /*----------------------------product css---------------------------------*/
+
+.product {
+border: 1px solid #ccc;
+border-radius: 6px;
+padding: 10px;
+text-align: center;
+width: 180px;
+margin: 10px;
+display: inline-block;
+vertical-align: top;
+margin-left: 30px;
+
+}
+h3 {
+text-align: center;
+font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+border-bottom: solid 2px;
+padding-bottom: 8px;
+
+
+
+}
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.product-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;        /* يغطي عرض الصورة بالكامل */
+  height: 100%;       /* يغطي طول الصورة بالكامل */
+  object-fit: cover;  /* يحافظ على تناسق الشعار */
+  opacity: 0.2;       /* شفافية بسيطة */
+}
+.product-image,.product-logo
+{
+
+
+
+  transition: transform 0.35s ease;
+
+}
+.product-image-wrapper:hover .product-image,
+.product-image-wrapper:hover .product-logo {
+
+transform:scale(1.1) ;
+
+
+
+
+}
+.nicotine-options {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin: 10px ;
+}
+.nicotine-btn {
+padding: 5px 10px;
+border: 1px solid #999;
+border-radius: 6px;
+font-size: 13px;
+transition: 0.2s;
+user-select: none;
+cursor: pointer;
+}
+.nicotine-btn input {
+display: none;
+
+}
+.nicotine-btn:has(input:checked){
+border-color: orange;
+font-weight: 600;
+color: orange;
+
+
+}
+.product-price {
+margin-top: 5px;
+font-weight: bold;
+font-size: 14px;
+}
+.buy-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 22px;
+  background-color: #ff7a00;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.buy-btn:hover {
+  background-color: #e96f00;
+  transform: scale(1.05);
+}
+h3 {
+
+font-size: 16px;
+
+
+
+
+}
+/*-----------------css product end-----------------------------*/
+
+
+
+
+
+/*----------------------------product css---------------------------------*/
+
+.product2 {
+border: 1px solid #ccc;
+border-radius: 6px;
+padding: 10px;
+text-align: center;
+width: 180px;
+margin: 10px;
+display: inline-block;
+vertical-align: top;
+}
+h3 {
+text-align: center;
+font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+border-bottom: solid 2px;
+padding-bottom: 8px;
+
+
+
+
+}
+.product-image-wrapper2 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.product-image2 {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.product-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;        /* يغطي عرض الصورة بالكامل */
+  height: 100%;       /* يغطي طول الصورة بالكامل */
+  object-fit: cover;  /* يحافظ على تناسق الشعار */
+  opacity: 0.2;       /* شفافية بسيطة */
+}
+.product-image2,.product-logo
+{
+
+
+
+  transition: transform 0.35s ease;
+
+}
+.product-image-wrapper2:hover .product-image2,
+.product-image-wrapper2:hover .product-logo {
+
+transform:scale(1.1) ;
+
+
+
+
+}
+.nicotine-options2 {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin: 10px ;
+}
+.nicotine-btn2 {
+padding: 5px 10px;
+border: 1px solid #999;
+border-radius: 6px;
+font-size: 13px;
+transition: 0.2s;
+user-select: none;
+cursor: pointer;
+}
+.nicotine-btn2 input {
+display: none;
+
+}
+.nicotine-btn2:has(input:checked){
+border-color: orange;
+font-weight: 600;
+color: orange;
+
+
+}
+.product-price2 {
+margin-top: 5px;
+font-weight: bold;
+font-size: 14px;
+}
+.buy-btn2 {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 22px;
+  background-color: #ff7a00;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.buy-btn2:hover {
+  background-color: #e96f00;
+  transform: scale(1.05);
+}
+/*-----------------css product end-----------------------------*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+<style>
+   
+   @media (max-width: 768px) {
+
+  body {
+    text-align: center;   /* يمسك كل inline-block بالمنتصف */
+  }
+
+  .product {
+    margin: 20px 15px;
+    margin-left: 0 !important;   /* يلغي الميلان */
+    margin-right: 0 !important;
+    width: 140px;                  /* عمودين */
+  }}
+
+header {
+text-align: center;
+margin-top: 40px;
+}
+#logo {
+
+    width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 20px;
+
+}
+#age-warning {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255,255,255,1);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+}
+.age-box {
+background: #6c6c6c;
+color: white;
+padding: 30px;
+border-radius: 12px;
+text-align: center;
+max-width: 400px;
+}
+.age-box h2 {
+margin-bottom: 15px;
+}
+.age-box button {
+margin: 10px;
+padding: 10px 20px;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+}
+.age-box button:first-child {
+background: #00c853;
+color: rgb(0, 0, 0);
+}
+.age-box button:last-child {
+background: #d50000;
+color: white;
+}
+/* Media Queries للموبايل */
+
+
+
+
+
+</style>
+
+
+
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const products = document.querySelectorAll(".product");
+const noResults = document.getElementById("noResults");
+
+searchBtn.addEventListener("click", function () {
+  const value = searchInput.value.toLowerCase();
+  let found = false;
+
+  products.forEach(function (product) {
+    const name = product.querySelector("h3").innerText.toLowerCase();
+
+    if (name.includes(value)) {
+      product.style.display = "";
+      found = true;
+    } else {
+      product.style.display = "none";
+    }
+  });
+
+  if (!found) {
+    noResults.style.display = "block";
+  } else {
+    noResults.style.display = "none";
+  }
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const ageBox = document.getElementById("age-warning");
+  const acceptBtn = document.getElementById("acceptBtn");
+
+  if (acceptBtn) {
+    acceptBtn.addEventListener("click", function () {
+      localStorage.setItem("acceptBtn", "yes");
+      ageBox.style.display = "none";
+    });
+  }
+
+  if (false) {
+    ageBox.style.display = "none";
+  }
+
+});
+
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+document.getElementById('next').addEventListener('click', () => {
+  slides[current].classList.remove('active');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('active');
+});
+
+document.getElementById('prev').addEventListener('click', () => {
+  slides[current].classList.remove('active');
+  current = (current - 1 + slides.length) % slides.length;
+  slides[current].classList.add('active');
+});
+</script>
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const sideMenu = document.getElementById("side-menu");
+  const liquidToggle = document.querySelector(".submenu-toggle");
+  const submenu = document.querySelector(".submenu");
+
+  menuBtn.addEventListener("click", () => {
+    sideMenu.classList.toggle("open");
+  });
+
+  liquidToggle.addEventListener("click", () => {
+    submenu.style.display =
+      submenu.style.display === "block" ? "none" : "block";
+  });
+  const directionBtn = document.getElementById("direction-btn");
+const directionBox = document.getElementById("direction-box");
+
+directionBtn.addEventListener("click", () => {
+  if (directionBox.style.display === "none" || directionBox.style.display === "") {
+    directionBox.style.display = "block";  // يظهر الصندوق
+  } else {
+    directionBox.style.display = "none";   // يخفي الصندوق
+  }
+});
+const contactBtn = document.getElementById("contact-btn");
+const contactBox = document.getElementById("contact-box");
+
+contactBtn.addEventListener("click", () => {
+  if (contactBox.style.display === "none" || contactBox.style.display === "") {
+    contactBox.style.display = "block"; // يظهر الصندوق
+  } else {
+    contactBox.style.display = "none";  // يخفي الصندوق
+  }
+});
+</script>
+</body>
+</html>
